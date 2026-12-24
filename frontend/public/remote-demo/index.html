@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <title>远程页面演示</title>
+    <!--
+        这个页面模拟"放在服务器上的网页"。真实使用时，把本文件和 ../remote-bridge.js
+        一起部署到服务器，再把 RemotePage 的 url 指向它即可。
+    -->
+    <script src="../remote-bridge.js"></script>
+    <style>
+        body { margin: 0; padding: 20px 24px; font: 14px/1.6 system-ui, "Microsoft YaHei", sans-serif; color: #1f2937; }
+        h1 { margin: 0 0 4px; font-size: 18px; }
+        p.sub { margin: 0 0 16px; color: #6b7280; font-size: 12px; }
+        .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px; max-width: 620px; }
+
+        /* 结果框：最近一次调用的结果，醒目显示 */
+        .result { margin-bottom: 16px; padding: 12px 14px; border-radius: 8px; background: #f9fafb; border: 1px solid #e5e7eb; }
+        .result .label { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+        .result .value { font: 500 15px/1.5 ui-monospace, Consolas, monospace; color: #111827; white-space: pre-wrap; overflow-wrap: anywhere; }
+        .result.ok { border-color: #a7f3d0; background: #ecfdf5; }
+        .result.ok .value { color: #047857; }
+        .result.err { border-color: #fecaca; background: #fef2f2; }
+        .result.err .value { color: #b91c1c; }
+        .result.busy .value { color: #6b7280; }
+
+        .row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .row:last-child { margin-bottom: 0; }
+        button, select { font: inherit; }
+        button { padding: 4px 12px; border: 1px solid #d1d5db; border-radius: 6px; background: #fff; cursor: pointer; }
+        button:hover { background: #f3f4f6; }
+        button:disabled { opacity: 0.6; cursor: wait; }
+        select { padding: 4px 8px; border: 1px solid #d1d5db; border-radius: 6px; }
+        .hint { margin-left: auto; font-size: 12px; color: #9ca3af; }
+    </style>
+</head>
+<body>
+    <h1>远程页面演示</h1>
+    <p class="sub">这个页面由应用从“服务器”加载。每个按钮都是一次 <code>window.wails.call(...)</code>，由应用执行后把结果显示在下方结果框。</p>
+
+    <div class="card">
+        <div id="result" class="result busy">
+            <div class="label" id="result-label">尚未调用</div>
+            <div class="value" id="result-value">点击下面的按钮试试。</div>
+        </div>
+
+        <div class="row">
+            <button id="btn-version">读取应用版本</button>
+            <span class="hint">返回 internal/config 里的版本号</span>
+        </div>
+        <div class="row">
+            <select id="sel-language">
+                <option value="zh-CN">简体中文</option>
+                <option value="en-US">English</option>
+            </select>
+            <button id="btn-get">读取设置页语言</button>
+            <button id="btn-put">写入设置页语言</button>
+        </div>
+        <div class="row">
+            <button id="btn-open">用系统浏览器打开链接</button>
+            <span class="hint">会打开 wails.io</span>
+        </div>
+        <div class="row">
+            <button id="btn-pick">选择本地文件</button>
+            <span class="hint">取消时返回空字符串</span>
+        </div>
+    </div>
+
+    <script>
+        const $ = (id) => document.getElementById(id)
+        const result = $('result')
+        const buttons = [...document.querySelectorAll('button')]
+
+        function show(state, label, value) {
+            result.className = 'result ' + state
+            $('result-label').textContent = label
+            $('result-value').textContent = value
+        }
+
+        async function run(label, fn) {
+            buttons.forEach((b) => { b.disabled = true })
+            show('busy', label, '调用中…')
+            try {
+                const data = await fn()
+                const text = data === undefined ? '（已完成，无返回值）' : typeof data === 'string' ? data : JSON.stringify(data, null, 2)
+                show('ok', label + ' —— 成功', text)
+            } catch (err) {
+                show('err', label + ' —— 失败', err.message)
+            } finally {
+                buttons.forEach((b) => { b.disabled = false })
+            }
+        }
+
+        $('btn-version').onclick = () => run('读取应用版本', () => window.wails.call('app.getVersion'))
+        $('btn-get').onclick = () => run('读取设置页语言', () => window.wails.call('store.get', { bucket: 'settings', key: 'language' }))
+        $('btn-put').onclick = () => run('写入设置页语言', () => window.wails.call('store.put', { bucket: 'settings', key: 'language', value: $('sel-language').value }))
+        $('btn-open').onclick = () => run('打开浏览器', () => window.wails.call('app.openExternal', { url: 'https://wails.io' }))
+        // 选择文件要等用户操作，传 0 关闭超时
+        $('btn-pick').onclick = () => run('选择本地文件', () => window.wails.call('dialog.pickFile', undefined, 0))
+
+        // 不在应用里打开时给出提示（直接用浏览器访问本文件的情况）
+        if (window.parent === window) show('err', '提示', '当前不在应用内运行，window.wails 不可用。')
+    </script>
+</body>
+</html>

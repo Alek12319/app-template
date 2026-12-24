@@ -1,0 +1,19 @@
+# 行尾规则：文本文件在仓库里统一用 LF 保存，检出时也用 LF，
+# 不依赖各人电脑上的 git 配置（core.autocrlf）。不要修改这些规则。
+* text=auto eol=lf
+
+# 只在 Windows 上运行的脚本使用 CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 二进制文件不做行尾转换，也不参与文本比较
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.icns binary
+*.ttf binary
+*.exe binary
+*.jar binary
+*.syso binary

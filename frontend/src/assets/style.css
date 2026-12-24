@@ -1,0 +1,251 @@
+/* ============================================
+   Tailwind 默认色板 · CSS Variables
+   色阶：50(最浅) → 950(最深)
+   ============================================ */
+
+:root {
+  /* ---------- 中性灰（无彩色，用于文字/边框/背景）---------- */
+  --gray-50:  #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+  --gray-950: #030712;
+
+  /* ---------- 石板灰（带蓝调，比 gray 更冷，适合后台）---------- */
+  --slate-50:  #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --slate-950: #020617;
+
+  /* ---------- 暖灰（带黄调，柔和，适合文档/阅读类）---------- */
+  --stone-50:  #fafaf9;
+  --stone-100: #f5f5f4;
+  --stone-200: #e7e5e4;
+  --stone-300: #d6d3d1;
+  --stone-400: #a8a29e;
+  --stone-500: #78716c;
+  --stone-600: #57534e;
+  --stone-700: #44403c;
+  --stone-800: #292524;
+  --stone-900: #1c1917;
+  --stone-950: #0c0a09;
+
+  /* ---------- 锌灰（纯中性，工业感，适合工具类）---------- */
+  --zinc-50:  #fafafa;
+  --zinc-100: #f4f4f5;
+  --zinc-200: #e4e4e7;
+  --zinc-300: #d4d4d8;
+  --zinc-400: #a1a1aa;
+  --zinc-500: #71717a;
+  --zinc-600: #52525b;
+  --zinc-700: #3f3f46;
+  --zinc-800: #27272a;
+  --zinc-900: #18181b;
+  --zinc-950: #09090b;
+
+  /* ---------- 暖中性（偏粉，柔和，适合内容型站点）---------- */
+  --neutral-50:  #fafafa;
+  --neutral-100: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-300: #d4d4d4;
+  --neutral-400: #a3a3a3;
+  --neutral-500: #737373;
+  --neutral-600: #525252;
+  --neutral-700: #404040;
+  --neutral-800: #262626;
+  --neutral-900: #171717;
+  --neutral-950: #0a0a0a;
+
+  /* ---------- 蓝色（主色首选，专业/信任）---------- */
+  --blue-50:  #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --blue-950: #172554;
+
+  /* ---------- 绿色（成功/正向反馈）---------- */
+  --green-50:  #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-900: #14532d;
+  --green-950: #052e16;
+
+  /* ---------- 红色（错误/危险/删除）---------- */
+  --red-50:  #fef2f2;
+  --red-100: #fee2e2;
+  --red-200: #fecaca;
+  --red-300: #fca5a5;
+  --red-400: #f87171;
+  --red-500: #ef4444;
+  --red-600: #dc2626;
+  --red-700: #b91c1c;
+  --red-800: #991b1b;
+  --red-900: #7f1d1d;
+  --red-950: #450a0a;
+
+  /* ---------- 琥珀/橙（警告/提醒）---------- */
+  --amber-50:  #fffbeb;
+  --amber-100: #fef3c7;
+  --amber-200: #fde68a;
+  --amber-300: #fcd34d;
+  --amber-400: #fbbf24;
+  --amber-500: #f59e0b;
+  --amber-600: #d97706;
+  --amber-700: #b45309;
+  --amber-800: #92400e;
+  --amber-900: #78350f;
+  --amber-950: #451a03;
+}
+
+:root {
+  /* 背景 */
+  --bg-body:        var(--gray-50);
+  --bg-surface:     #ffffff;
+  --bg-elevated:    #ffffff;
+  --bg-muted:       var(--gray-100);
+  --bg-hover:       var(--gray-100);
+  --bg-active:      var(--gray-200);
+
+  /* 文字 */
+  --text-primary:   var(--gray-900);
+  --text-secondary: var(--gray-600);
+  --text-tertiary:  var(--gray-500);
+  --text-disabled:  var(--gray-400);
+  --text-inverse:   #ffffff;
+
+  /* 边框 */
+  --border-default: var(--gray-200);
+  --border-strong:  var(--gray-300);
+  --border-subtle:  var(--gray-100);
+
+  /* 滚动条 */
+  --scrollbar-thumb:       var(--gray-300);
+  --scrollbar-thumb-hover: var(--gray-400);
+
+  /* 主色 */
+  --brand:          var(--blue-600);
+  --brand-hover:    var(--blue-700);
+  --brand-active:   var(--blue-800);
+  --brand-subtle:   var(--blue-50);
+  --brand-border:   var(--blue-200);
+
+  /* 状态色 */
+  --success:        var(--green-600);
+  --success-bg:     var(--green-50);
+  --success-border: var(--green-200);
+
+  --warning:        var(--amber-600);
+  --warning-bg:     var(--amber-50);
+  --warning-border: var(--amber-200);
+
+  --danger:         var(--red-600);
+  --danger-bg:      var(--red-50);
+  --danger-border:  var(--red-200);
+
+  /* 阴影（用 gray-900 做基底，比纯黑柔和）*/
+  --shadow-sm: 0 1px 2px 0 rgb(17 24 39 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(17 24 39 / 0.1), 0 2px 4px -2px rgb(17 24 39 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(17 24 39 / 0.1), 0 4px 6px -4px rgb(17 24 39 / 0.1);
+}
+
+/* ============================================
+   暗色主题 · 通过 data-theme 切换
+   ============================================ */
+
+[data-theme="dark"] {
+  --bg-body:        var(--gray-950);
+  --bg-surface:     var(--gray-900);
+  --bg-elevated:    var(--gray-800);
+  --bg-muted:       var(--gray-800);
+  --bg-hover:       var(--gray-800);
+  --bg-active:      var(--gray-700);
+
+  --text-primary:   var(--gray-50);
+  --text-secondary: var(--gray-400);
+  --text-tertiary:  var(--gray-500);
+  --text-disabled:  var(--gray-600);
+  --text-inverse:   var(--gray-900);
+
+  --border-default: var(--gray-800);
+  --border-strong:  var(--gray-700);
+  --border-subtle:  var(--gray-800);
+
+  --scrollbar-thumb:       var(--gray-700);
+  --scrollbar-thumb-hover: var(--gray-600);
+
+  --brand:          var(--blue-500);
+  --brand-hover:    var(--blue-400);
+  --brand-active:   var(--blue-300);
+  --brand-subtle:   var(--blue-950);
+  --brand-border:   var(--blue-800);
+
+  --success:        var(--green-500);
+  --success-bg:     var(--green-950);
+  --success-border: var(--green-800);
+
+  --warning:        var(--amber-500);
+  --warning-bg:     var(--amber-950);
+  --warning-border: var(--amber-800);
+
+  --danger:         var(--red-500);
+  --danger-bg:      var(--red-950);
+  --danger-border:  var(--red-800);
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.6), 0 4px 6px -4px rgb(0 0 0 / 0.6);
+}
+
+/* ============================================
+   全局滚动条 · 跟随主题
+   ============================================ */
+
+/* 标准属性（新 Chromium / Firefox） */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+/* WebKit 兼容写法（WebView2） */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}

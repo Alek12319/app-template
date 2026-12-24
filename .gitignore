@@ -1,0 +1,18 @@
+.task
+bin
+# 手动 go build 的残留产物
+/*.exe
+# wails3 build 生成的 Windows 资源文件（每次构建都会重新生成）
+/*.syso
+frontend/dist
+frontend/node_modules
+build/linux/appimage/build
+build/windows/nsis/MicrosoftEdgeWebview2Setup.exe
+build/windows/inno/MicrosoftEdgeWebview2Setup.exe
+# 自动更新发布目录（scripts/publish-update.ps1 生成，上传到托管处即可）
+update-dist
+# Mobile generated (per-machine; overlays hold absolute paths)
+build/ios/xcode/overlay.json
+build/ios/xcode/gen/
+build/android/overlay.json
+build/android/gen/
